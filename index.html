@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="pcg-gated">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -430,8 +430,21 @@
     header .title { display: none; }
   }
 </style>
+<style>
+html.pcg-gated body>*:not(#pcg-maintenance):not(script):not(style){display:none!important}
+#pcg-maintenance{display:none}
+html.pcg-gated body{margin:0!important;min-height:100vh!important;background:#f7f7f5!important;overflow:auto!important}
+html.pcg-gated #pcg-maintenance{display:grid!important;place-items:center;min-height:100vh;min-height:100dvh;padding:24px;box-sizing:border-box;font-family:system-ui,sans-serif;color:#1a1a18}
+.pcg-maintenance-card{box-sizing:border-box;width:min(100%,460px);text-align:center;padding:34px 24px;background:white;border:1px solid #c8c8c2;border-radius:18px;box-shadow:0 12px 45px #1d4ed812}
+.pcg-maintenance-card h1{font-size:clamp(24px,5vw,32px);line-height:1.2;margin:12px 0;color:#1d4ed8}
+.pcg-maintenance-card p{font-size:14px;line-height:1.5;margin:12px 0;color:#6b6b66}
+.pcg-maintenance-card button{padding:12px 20px;border:0;border-radius:8px;background:#1d4ed8;color:white;font:600 14px system-ui;cursor:pointer}
+.pcg-maintenance-card button[hidden]{display:none!important}
+.pcg-maintenance-mark{font-size:30px;color:#1d4ed8}
+</style>
 </head>
 <body>
+<section id="pcg-maintenance" aria-label="Disponibilidade do sistema"><div class="pcg-maintenance-card"><div class="pcg-maintenance-mark" aria-hidden="true">⚙</div><p>Controle Patrimonial</p><div role="status" aria-live="polite"><h1 id="pcg-maintenance-title">Verificando disponibilidade</h1><p id="pcg-maintenance-message">Aguarde a confirmação de acesso.</p></div><button type="button" id="pcg-maintenance-retry" hidden>Tentar novamente</button><noscript>Ative o JavaScript para acessar o sistema.</noscript></div></section><script src="./pcg-maintenance.js?v=2"></script>
 
 <header>
   <span class="logo">Patrimônio</span>
@@ -666,6 +679,8 @@ if (!firebase.apps.length) {
   firebase.initializeApp(firebaseConfig);
 }
 const db = firebase.firestore();
+window.PCGMaintenance.start(db, iniciarAplicacao);
+function iniciarAplicacao(){
 
 let DB = [];
 let CONF = [];
@@ -1157,6 +1172,10 @@ function renderRelatorio() {
 
 // ─── Init ─────────────────────────────────────────────────────────────────────
 updateHeaderCount();
+
+// Preserva os handlers globais utilizados pelos atributos HTML existentes.
+Object.assign(window,{goTab,clearForm,cadastrar,imprimirEtiqueta,gerarPDF,renderMateriais,imprimirTodos,resetConf,finalizarConf,toggleScanner,manualConferir,closeModal,setFilter,showQRItem,excluir,imprimirItem,toggleConf});
+}
 </script>
 </body>
 </html>
